@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Society Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- FLASH SCREEN -->
+<section id="splashScreen" class="screen splash">
+    <div class="splash-logo">🏢</div>
+    <h1>Society Management</h1>
+    <p>Smart Living • Better Management</p>
+    <div class="loader"></div>
+    <button onclick="showLogin()">Get Started</button>
+</section>
+
+<!-- LOGIN SCREEN -->
+<section id="loginScreen" class="screen auth-screen hidden">
+    <div class="auth-card">
+        <div class="brand-icon">🏢</div>
+        <h1>Welcome Back!</h1>
+        <p class="muted">Login to your society account</p>
+
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email">
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password">
+
+        <button class="primary-btn" onclick="login()">Login</button>
+        <p class="switch-text">
+            Don't have an account?
+            <span onclick="showRegister()">Register Now</span>
+        </p>
+        <p id="loginMessage" class="message"></p>
+    </div>
+</section>
+
+<!-- REGISTRATION SCREEN -->
+<section id="registerScreen" class="screen auth-screen hidden">
+    <div class="auth-card">
+        <div class="brand-icon">📝</div>
+        <h1>Create Account</h1>
+        <p class="muted">Register for your society portal</p>
+
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="Enter full name">
+
+        <label>Email Address</label>
+        <input type="email" id="regEmail" placeholder="Enter email">
+
+        <label>Mobile Number</label>
+        <input type="tel" id="regMobile" placeholder="Enter mobile number">
+
+        <label>Flat Number</label>
+        <input type="text" id="regFlat" placeholder="Example: A-101">
+
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="Create password">
+
+        <button class="primary-btn" onclick="register()">Create Account</button>
+        <p class="switch-text">
+            Already registered?
+            <span onclick="showLogin()">Login</span>
+        </p>
+        <p id="registerMessage" class="message"></p>
+    </div>
+</section>
+
+<!-- MAIN DASHBOARD -->
+<section id="dashboardScreen" class="hidden">
+
+    <header class="topbar">
+        <div class="top-left">
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+            <h2>Society<span>Pro</span></h2>
+        </div>
+        <div class="top-right">
+            <span id="topUser">Welcome</span>
+            <div class="user-avatar">👤</div>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="sidebar">
+            <div class="side-profile">
+                <div class="profile-avatar">👤</div>
+                <h3 id="sideUser">User</h3>
+                <p>Society Member</p>
+            </div>
+
+            <button class="nav-link active" onclick="openModule('Home')">🏠 Home</button>
+            <button class="nav-link" onclick="openModule('Residents')">👥 Residents</button>
+            <button class="nav-link" onclick="openModule('Registration')">📝 Registration</button>
+            <button class="nav-link" onclick="openModule('Flats')">🏢 Flats</button>
+            <button class="nav-link" onclick="openModule('Maintenance')">💰 Maintenance</button>
+            <button class="nav-link" onclick="openModule('Complaints')">🛠️ Complaints</button>
+            <button class="nav-link" onclick="openModule('Notices')">📢 Notices</button>
+            <button class="nav-link" onclick="openModule('Visitors')">🚶 Visitors</button>
+            <button class="nav-link" onclick="openModule('Payments')">💳 Payments</button>
+            <button class="nav-link" onclick="openModule('Reports')">📊 Reports</button>
+            <button class="nav-link" onclick="openModule('Settings')">⚙️ Settings</button>
+            <button class="nav-link logout" onclick="logout()">↪ Logout</button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <div id="homePage">
+                <div class="welcome-banner">
+                    <div>
+                        <p>WELCOME TO YOUR PORTAL</p>
+                        <h1>Society Dashboard</h1>
+                        <span>Manage your society from one place.</span>
+                    </div>
+                    <div class="banner-icon">🏢</div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Overview</h2>
+                    <p>Your society at a glance</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon purple">👥</div>
+                        <p>Total Residents</p>
+                        <h2 id="residentCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon pink">🏢</div>
+                        <p>Total Flats</p>
+                        <h2 id="flatCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">🛠️</div>
+                        <p>Complaints</p>
+                        <h2 id="complaintCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">📢</div>
+                        <p>Notices</p>
+                        <h2 id="noticeCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>All Modules</h2>
+                    <p>Choose a module to continue</p>
+                </div>
+
+                <div class="modules-grid" id="modulesGrid"></div>
+            </div>
+
+            <!-- MODULE PAGE -->
+            <div id="modulePage" class="hidden">
+                <button class="back-btn" onclick="openModule('Home')">← Back to Home</button>
+                <div class="module-heading">
+                    <div id="moduleIcon" class="module-big-icon">👥</div>
+                    <div>
+                        <h1 id="moduleTitle">Residents</h1>
+                        <p id="moduleDescription">Manage society information</p>
+                    </div>
+                </div>
+
+                <div class="module-panel">
+                    <h3 id="formTitle">Add New Record</h3>
+                    <div id="moduleForm" class="module-form"></div>
+                    <button class="primary-btn" id="saveRecordBtn" onclick="saveRecord()">Save Record</button>
+                    <p id="moduleMessage" class="message"></p>
+                </div>
+
+                <div class="module-panel">
+                    <h3>Saved Records</h3>
+                    <div id="recordsList"></div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
